@@ -1,17 +1,599 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Una primera página web :p</title>
+    <meta name="description" content="Princess Hub, moda femenina y accesorios entre lo etéreo y lo extraordinario.">
+    <title>Princess Hub | Moda femenina</title>
+
+    <style>
+        :root {
+            --rosa: #fcc7e1;
+            --rosa-claro: #f1d0d8;
+            --marfil: #fbf7f2;
+            --negro: #1b1416;
+            --beige: #e8dccd;
+            --café: #9c6e29;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--marfil);
+            color: var(--negro);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: var(--café);
+        }
+
+        header {
+            background-color: var(--negro);
+            color: var(--marfil);
+            text-align: center;
+            padding: 28px 20px 0;
+            border-bottom: 4px solid var(--rosa);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            font-weight: normal;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .eslogan {
+            margin: 6px 0 20px;
+            font-style: italic;
+            color: var(--rosa-claro);
+            letter-spacing: 0.05em;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 28px;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 6px;
+            color: var(--marfil);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+        }
+
+        nav a:hover {
+            color: var(--rosa-claro);
+        }
+
+        .contenedor {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        main {
+            flex: 3 1 560px;
+            min-width: 0;
+        }
+
+        aside {
+            flex: 1 1 260px;
+            padding-top: 50px;
+        }
+
+        section {
+            padding: 50px 0 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: normal;
+            margin: 0 0 6px;
+        }
+
+        h2::after {
+            content: "♡ ✦ ♡";
+            display: block;
+            color: var(--rosa);
+            font-size: 0.9rem;
+            letter-spacing: 0.4em;
+            margin-top: 4px;
+        }
+
+        h3 {
+            font-weight: normal;
+            margin: 0 0 4px;
+            font-size: 1.3rem;
+        }
+
+        .etiqueta {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            color: var(--café);
+        }
+
+        #inicio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        #inicio .texto {
+            flex: 1 1 280px;
+        }
+
+        #inicio .imagen {
+            flex: 1 1 280px;
+        }
+
+        #inicio .imagen img {
+            border-radius: 200px 200px 6px 6px;
+            border: 6px solid var(--rosa-claro);
+            height: 440px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .titulo-bienvenida {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin: 0 0 14px;
+            font-weight: normal;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 11px 24px;
+            background-color: var(--negro);
+            color: var(--marfil);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+
+        .boton:hover {
+            background-color: var(--café);
+        }
+
+        .boton.claro {
+            background-color: transparent;
+            color: var(--negro);
+            border: 1px solid var(--negro);
+        }
+
+        #quienes-somos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        #quienes-somos .descripcion {
+            flex: 2 1 300px;
+        }
+
+        #quienes-somos figure {
+            flex: 1 1 240px;
+            margin: 0;
+        }
+
+        
+        #quienes-somos figure img {
+        height: 380px;
+        width: 100%;
+        object-fit: cover;
+        border: 6px solid var(--beige);
+        }
+
+
+        figcaption {
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .rejilla {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 24px;
+        }
+
+        .rejilla article {
+            background-color: white;
+            border: 1px solid var(--beige);
+            border-top: 5px solid var(--rosa);
+            padding: 18px 20px;
+        }
+
+        .rejilla article:nth-child(even) {
+            border-top-color: var(--café);
+        }
+
+        .rejilla article img {
+            height: 200px;
+            width: 100%;
+            object-fit: contain;
+            background-color: var(--marfil);
+            margin-bottom: 12px;
+         }
+
+
+        .rejilla ul {
+            padding-left: 18px;
+            margin: 10px 0 0;
+            font-size: 0.95rem;
+        }
+
+        .rejilla p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .video-caja {
+            background-color: var(--negro);
+            padding: 14px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .video-caja iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border: 0;
+        }
+
+        .nota-video {
+            color: var(--rosa-claro);
+            font-size: 0.85rem;
+        }
+
+        #contacto address {
+            font-style: normal;
+        }
+
+        #contacto ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #contacto li {
+            padding: 6px 0;
+            border-bottom: 1px dotted var(--rosa);
+        }
+
+        .aviso-demo {
+            background-color: var(--rosa-claro);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--café);
+        }
+
+        aside .tarjeta {
+            background-color: var(--rosa-claro);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            border: 1px solid var(--rosa);
+        }
+
+        aside .tarjeta.oscura {
+            background-color: var(--negro);
+            color: var(--marfil);
+            border-color: var(--negro);
+        }
+
+        aside h2 {
+            font-size: 1.3rem;
+        }
+
+        aside ul {
+            padding-left: 18px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 60px;
+            background-color: var(--negro);
+            color: var(--marfil);
+            text-align: center;
+            padding: 28px 20px;
+            border-top: 4px solid var(--rosa);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rosa);
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Desarrollo de aplicaciones web</h1>
+    <header>
+        <h1>PRINCESS HUB</h1>
+        <p class="eslogan">Entre lo etéreo y lo extraordinario.</p>
 
-    <h2>Probando y aprendiendo HTML para el desarrollo de aplicaciones web usando Visual Studio Code :D.</h2>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <h3>Desarrollado por: Domenica Dayanna Martillo Espinoza.</h3>
+    <div class="contenedor">
+
+        <main>
+
+            <section id="inicio">
+                <div class="texto">
+                    <p class="etiqueta">Moda femenina · Online y tienda física</p>
+
+                    <h2 class="titulo-bienvenida">
+                        Bienvenida a un universo donde cada detalle cuenta.
+                    </h2>
+
+                    <p>
+                        En Princess Hub contamos blusas, faldas con movimiento,
+                        vestidos, accesorios con detalles únicos.
+                        Descubre prendas que combinan delicadeza, personalidad y autenticidad.
+                    </p>
+
+                    <div class="botones">
+                        <a class="boton" href="#productos">Ver productos</a>
+                        <a class="boton claro" href="#quienes-somos">Conoce la marca</a>
+                        <a class="boton claro" href="#contacto">Escríbenos</a>
+                    </div>
+                </div>
+
+                <div class="imagen">
+                    <img src="img/inicio.jpg" alt="Imagen de moda femenina con estilo romántico y elegante">
+                </div>
+            </section>
+
+            <section id="quienes-somos">
+                <div class="descripcion">
+                    <h2>Quiénes Somos</h2>
+
+                    <p>
+                        Princess Hub es una tienda de ropa y accesorios femeninos que nace
+                        de una idea sencilla: la moda es una forma de expresión y cada persona
+                        tiene una manera única de contar su historia a través de ella.
+                        Nuestra identidad combina elementos románticos y clásicos, como 
+                        encajes y tonos rosados, con cortes modernos, de estetica lolita kawaii.
+                    </p>
+
+                    <p>
+                        Nuestro propósito es ofrecer prendas bonitas, cómodas y versátiles,
+                        que permitan crear diferentes combinaciones sin necesidad de gastar
+                        demasiado. Seleccionamos cuidadosamente nuestros productos,
+                        prestando atención a los acabados, los materiales y los pequeños
+                        detalles que hacen especial cada pieza.
+                    </p>
+
+                    <p>
+                        Nos dirigimos a mujeres jóvenes que disfrutan experimentar con su
+                        imagen, descubrir tendencias y construir un estilo propio.
+                        Queremos que cada visita sea una experiencia agradable, ya sea
+                        mediante nuestra tienda online o en nuestro espacio físico.
+                        En Princess Hub creemos que la elegancia también está en los
+                        detalles y que vestirnos puede convertirse en una forma de arte.
+                    </p>
+                </div>
+
+                <figure>
+                    <img src="img/nosotros.jpg" alt="Fotografía editorial de moda femenina">
+                    <figcaption>La delicadeza también puede tener carácter.</figcaption>
+                </figure>
+            </section>
+
+            <section id="productos">
+                <h2>Productos</h2>
+                <p>Descubre nuestras categorías y encuentra los detalles que representan tu estilo.</p>
+
+                <div class="rejilla">
+
+                    <article>
+                        <img src="img/blusas.jpg" alt="Blusa femenina de estilo romántico">
+                        <h3>Blusas</h3>
+                        <p>Prendas delicadas con detalles que destacan.</p>
+                        <ul>
+                            <li>Corsé rosa con encaje</li>
+                            <li>Top polka dots</li>
+                            <li>Camisa vestido con vuelos</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <img src="img/faldas.jpg" alt="Faldas femeninas de estilo romántico">   
+                        <h3>Faldas</h3>
+                        <p>Cortes con movimiento y un toque romántico.</p>
+                        <ul>
+                            <li>Falda plisada mini inspirado en el helado napolitano</li>
+                            <li>Falda midi con encaje</li>
+                            <li>Falda larga de polka dots</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <img src="img/vestidos.jpg" alt="Vestidos únicos como tú">
+                        <h3>Vestidos</h3>
+                        <p>Diseños para ocasiones especiales o cualquier día.</p>
+                        <ul>
+                            <li>Vestido babydoll blanco con encajes delicados</li>
+                            <li>Vestido flor de loto</li>
+                            <li>Vestido con un lazo frontal al estilo princesa</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <img src="img/pantalones.jpg" alt="Pantalones femeninos de estilo romántico">
+                        <h3>Pantalones</h3>
+                        <p>Comodidad y elegancia para diferentes ocasiones.</p>
+                        <ul>
+                            <li>Jeans tiro bajo con encaje en los bolsillos</li>
+                            <li>Pantalón acampanado de fino tejido con detalles de encaje</li>
+                            <li>Shorts inspirado en un pastel de fresa</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <img src="img/conjuntos.jpg" alt="Conjunto femenino de dos piezas">
+                        <h3>Conjuntos</h3>
+                        <p>Dos piezas que combinan para crear un look completo.</p>
+                        <ul>
+                            <li>Set de top y falda plisada</li>
+                            <li>Conjunto tejido rosa pastel</li>
+                            <li>Blazer corto y minifalda</li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <img src="img/accesorios.jpg" alt="dale mucho mas estilo a tu look con accesorios">   
+                        <h3>Accesorios</h3>
+                        <p>Pequeños detalles que transforman cualquier conjunto.</p>
+                        <ul>
+                            <li>Moños y cintas con encaje</li>
+                            <li>Collares con corazones estilo gotico princess</li>
+                            <li>Bolsos pequeños</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="video">
+                <h2>Inspiración</h2>
+                <p>Un espacio para descubrir nuevas ideas para brillar.</p>
+
+                <div class="video-caja">
+                   
+        
+        <iframe
+                src="https://www.youtube-nocookie.com/embed/51sQR0CF1To?si=UXQP5AF6qXZh9i-7"
+                title="Pasarela de moda femenina"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+        </iframe>
+
+
+
+                    <p class="nota-video">Inspiración y tendencias para tu próximo look.</p>
+                </div>
+            </section>
+
+            <section id="contacto">
+                <h2>Contacto</h2>
+
+                <p class="aviso-demo">
+                    Puedes contactarnos a través de nuestras redes sociales, nos encuentras como:
+                </p>
+
+                <address>
+                    <ul>
+                        <li>
+                            <strong>Correo:</strong>
+                            <a href="hola@princesshub.gmail.com">hola@princesshub.gmail.com</a>
+                        </li>
+
+                        <li>
+                            <strong>Teléfono:</strong>
+                            <a href="tel:+5930996217562">+593 0996217562</a>
+                        </li>
+
+                        <li>
+                            <strong>Dirección:</strong>
+                            Guayaquil, Ecuador.
+                        </li>
+
+                    </ul>
+                </address>
+            </section>
+
+        </main>
+
+        <aside>
+
+            <div class="tarjeta">
+                <h2>Promociones</h2>
+                <ul>
+                    <li>10 % de descuento en tu primera compra online.</li>
+                    <li>Promociones en accesorios seleccionados.</li>
+                    <li>Envío gratis en compras desde $50.</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta oscura">
+                <h2>Horarios de atención</h2>
+                <ul>
+                    <li>Lunes a viernes: 9:00 a 19:00</li>
+                    <li>Sábados: 9:00 a 16:00</li>
+                    <li>Domingos: cerrado</li>
+                    <li>Tienda online: todos los días</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta">
+                <h2>Información adicional</h2>
+                <p>
+                    Consulta la disponibilidad de tallas y los detalles de cada producto
+                    a través de nuestros canales de contacto.
+                </p>
+                <p><a href="#contacto">Ir a contacto</a></p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        <p><strong>PRINCESS HUB</strong></p>
+        <p>CEO: Domenica Dayanna Martillo Espinoza</p>
+        <p>Año: 2026</p>
+    </footer>
 
 </body>
 </html>
